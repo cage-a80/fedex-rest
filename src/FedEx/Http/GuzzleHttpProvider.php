@@ -37,6 +37,7 @@ class GuzzleHttpProvider implements HttpProvider
 
             // Parse to JSON if response content type is 'application/json'
             $result = $this->parseMessageBody($response);
+            $result = is_array($result) ? $result : null;
 
             if (is_callable($this->config['onAfterRequest'] ?? null)) {
                 call_user_func($this->config['onAfterRequest'], $url, $data, $headers, $result, $response, $client);

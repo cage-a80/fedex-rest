@@ -4,10 +4,10 @@ namespace CageA80\FedEx\Support;
 
 class CarrierCodeType
 {
-    const FEDEX_CARGO = 'FDXC';
-    const FEDEX_EXPRESS = 'FDXE';
-    const FEDEX_GROUND = 'FDXG';
-    const FEDEX_CUSTOM_CRITICAL = 'FXCC';
-    const FEDEX_FREIGHT = 'FXFR';
-    const FEDEX_SMARTPOST = 'FXSP';
+    public const string FEDEX_CARGO = 'FDXC';
+    public const string FEDEX_EXPRESS = 'FDXE';
+    public const string FEDEX_GROUND = 'FDXG';
+    public const string FEDEX_CUSTOM_CRITICAL = 'FXCC';
+    public const string FEDEX_FREIGHT = 'FXFR';
+    public const string FEDEX_SMARTPOST = 'FXSP';
 }

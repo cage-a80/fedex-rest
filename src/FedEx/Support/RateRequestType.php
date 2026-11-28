@@ -14,20 +14,20 @@ class RateRequestType
     /**
      * Returns FedEx published list rates in addition to account-specific rates (if applicable).
      */
-    const LIST = 'LIST';
+    public const string LIST = 'LIST';
 
     /**
      * Returns rates in the preferred currency specified in the element preferredCurrency.
      */
-    const INCENTIVE = 'INCENTIVE';
+    public const string INCENTIVE = 'INCENTIVE';
 
     /**
      * Returns account specific rates (Default).
      */
-    const ACCOUNT = 'ACCOUNT';
+    public const string ACCOUNT = 'ACCOUNT';
 
     /**
      * This is one-time discount for incentivising the customer.
      */
-    const PREFERRED = 'PREFERRED';
+    public const string PREFERRED = 'PREFERRED';
 }

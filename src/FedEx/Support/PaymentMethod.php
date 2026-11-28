@@ -4,8 +4,8 @@ namespace CageA80\FedEx\Support;
 
 class PaymentMethod
 {
-    const SENDER = 'SENDER';
-    const RECIPIENT = 'RECIPIENT';
-    const THIRD_PARTY = 'THIRD_PARTY';
-    const COLLECT = 'COLLECT';
+    public const string SENDER = 'SENDER';
+    public const string RECIPIENT = 'RECIPIENT';
+    public const string THIRD_PARTY = 'THIRD_PARTY';
+    public const string COLLECT = 'COLLECT';
 }

@@ -16,7 +16,7 @@ class RatesResponse
         $this->config = $config;
     }
 
-    public function details(string $type = null): array
+    public function details(?string $type = null): array
     {
         return array_values(array_filter(array_map(
             function (array $service) use ($type) {

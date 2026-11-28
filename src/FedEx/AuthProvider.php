@@ -12,7 +12,7 @@ class AuthProvider extends AuthProviderAbstract
 
     public function getToken(): string
     {
-        if ($this->token && (!$this->expiresAt || ($this->expiresAt && $this->expiresAt < time()))) {
+        if ($this->token && ($this->expiresAt === null || $this->expiresAt > time())) {
             return $this->token;
         }
 
@@ -23,7 +23,8 @@ class AuthProvider extends AuthProviderAbstract
         $response = $service->getToken($key, $secret);
 
         $this->token = $response->token();
-        $this->expiresAt = $response->expiresIn() ? $response->expiresIn() + time() - 10 : null;
+        $expiresIn = $response->expiresIn();
+        $this->expiresAt = $expiresIn === null ? null : time() + $expiresIn - 10;
 
         return $this->token;
     }

@@ -4,7 +4,7 @@ namespace CageA80\FedEx\Support;
 
 class EnvironmentType
 {
-    const PRODUCTION = 'PROD';
-    const SANDBOX = 'SANDBOX';
-    const MOCK = 'MOCK';
+    public const string PRODUCTION = 'PROD';
+    public const string SANDBOX = 'SANDBOX';
+    public const string MOCK = 'MOCK';
 }

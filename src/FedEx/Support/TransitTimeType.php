@@ -4,27 +4,27 @@ namespace CageA80\FedEx\Support;
 
 class TransitTimeType
 {
-    const EIGHTEEN_DAYS = 'EIGHTEEN_DAYS';
-    const EIGHT_DAYS = 'EIGHT_DAYS';
-    const ELEVEN_DAYS = 'ELEVEN_DAYS';
-    const FIFTEEN_DAYS = 'FIFTEEN_DAYS';
-    const FIVE_DAYS = 'FIVE_DAYS';
-    const FOURTEEN_DAYS = 'FOURTEEN_DAYS';
-    const FOUR_DAYS = 'FOUR_DAYS';
-    const NINETEEN_DAYS = 'NINETEEN_DAYS';
-    const NINE_DAYS = 'NINE_DAYS';
-    const ONE_DAY = 'ONE_DAY';
-    const SEVENTEEN_DAYS = 'SEVENTEEN_DAYS';
-    const SEVEN_DAYS = 'SEVEN_DAYS';
-    const SIXTEEN_DAYS = 'SIXTEEN_DAYS';
-    const SIX_DAYS = 'SIX_DAYS';
-    const TEN_DAYS = 'TEN_DAYS';
-    const THIRTEEN_DAYS = 'THIRTEEN_DAYS';
-    const THREE_DAYS = 'THREE_DAYS';
-    const TWELVE_DAYS = 'TWELVE_DAYS';
-    const TWENTY_DAYS = 'TWENTY_DAYS';
-    const TWO_DAYS = 'TWO_DAYS';
-    const UNKNOWN = 'UNKNOWN';
+    public const string EIGHTEEN_DAYS = 'EIGHTEEN_DAYS';
+    public const string EIGHT_DAYS = 'EIGHT_DAYS';
+    public const string ELEVEN_DAYS = 'ELEVEN_DAYS';
+    public const string FIFTEEN_DAYS = 'FIFTEEN_DAYS';
+    public const string FIVE_DAYS = 'FIVE_DAYS';
+    public const string FOURTEEN_DAYS = 'FOURTEEN_DAYS';
+    public const string FOUR_DAYS = 'FOUR_DAYS';
+    public const string NINETEEN_DAYS = 'NINETEEN_DAYS';
+    public const string NINE_DAYS = 'NINE_DAYS';
+    public const string ONE_DAY = 'ONE_DAY';
+    public const string SEVENTEEN_DAYS = 'SEVENTEEN_DAYS';
+    public const string SEVEN_DAYS = 'SEVEN_DAYS';
+    public const string SIXTEEN_DAYS = 'SIXTEEN_DAYS';
+    public const string SIX_DAYS = 'SIX_DAYS';
+    public const string TEN_DAYS = 'TEN_DAYS';
+    public const string THIRTEEN_DAYS = 'THIRTEEN_DAYS';
+    public const string THREE_DAYS = 'THREE_DAYS';
+    public const string TWELVE_DAYS = 'TWELVE_DAYS';
+    public const string TWENTY_DAYS = 'TWENTY_DAYS';
+    public const string TWO_DAYS = 'TWO_DAYS';
+    public const string UNKNOWN = 'UNKNOWN';
 
     public static function toNumber($transitTimeType)
     {

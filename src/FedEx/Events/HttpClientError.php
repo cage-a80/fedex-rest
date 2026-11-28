@@ -46,7 +46,7 @@ class HttpClientError
      */
     public ?array $response;
 
-    public function __construct(string $message, int $code = 0, string $url = null, ?array $request = null, ?array $requestHeaders = null, ?array $response = null)
+    public function __construct(string $message, int $code = 0, ?string $url = null, ?array $request = null, ?array $requestHeaders = null, ?array $response = null)
     {
         $this->message = $message;
         $this->code = $code;

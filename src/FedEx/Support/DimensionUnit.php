@@ -4,6 +4,6 @@ namespace CageA80\FedEx\Support;
 
 class DimensionUnit
 {
-    const INCHES = 'IN';
-    const CENTIMETERS = 'CM';
+    public const string INCHES = 'IN';
+    public const string CENTIMETERS = 'CM';
 }

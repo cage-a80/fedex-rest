@@ -4,9 +4,9 @@ namespace CageA80\FedEx\Support;
 
 class SeverityType
 {
-    const ERROR = "ERROR";
-    const FAILURE = "FAILURE";
-    const NOTE = "NOTE";
-    const SUCCESS = "SUCCESS";
-    const WARNING = "WARNING";
+    public const string ERROR = "ERROR";
+    public const string FAILURE = "FAILURE";
+    public const string NOTE = "NOTE";
+    public const string SUCCESS = "SUCCESS";
+    public const string WARNING = "WARNING";
 }

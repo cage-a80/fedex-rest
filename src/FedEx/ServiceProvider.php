@@ -30,18 +30,18 @@ class ServiceProvider extends \Illuminate\Support\ServiceProvider
      */
     public function register()
     {
-        $config = $this->app['config']->get('fedex-rest');
-        Arr::set($config, 'providerConfig.verify', Arr::get($config, 'verifySSL', true));
+        $this->mergeConfigFrom(__DIR__ . '/../../config/fedex-rest.php', 'fedex-rest');
 
-        $this->app->bind('fedex-rest', function () use ($config) {
-            $config = $this->initEvents($config);
+        $this->app->bind('fedex-rest', function ($app) {
+            $config = $app['config']->get('fedex-rest');
+            Arr::set($config, 'providerConfig.verify', Arr::get($config, 'verifySSL', true));
 
-            return new FedEx($config);
+            return new FedEx($this->initEvents($config));
         });
 
         $this->app->bind(
             'fedex-rest-logger',
-            fn() => Log::channel(Arr::get($config, 'logChannel', $this->app['config']->get('logging.default')))
+            fn($app) => Log::channel($app['config']->get('fedex-rest.logChannel'))
         );
 
         $this->registerListeners();
@@ -70,7 +70,7 @@ class ServiceProvider extends \Illuminate\Support\ServiceProvider
                     $url,
                     count($data) ? $data : null,
                     count($headers) ? $headers : null,
-                    count($response) ? $response : null
+                    $response ?: null
                 )) : null,
 
             'onClientError' =>

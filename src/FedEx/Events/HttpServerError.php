@@ -39,7 +39,7 @@ class HttpServerError
      */
     public ?array $headers;
 
-    public function __construct(string $message, int $code = 0, string $url = null, ?array $data = null, ?array $headers = null)
+    public function __construct(string $message, int $code = 0, ?string $url = null, ?array $data = null, ?array $headers = null)
     {
         $this->message = $message;
         $this->code = $code;

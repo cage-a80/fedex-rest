@@ -10,8 +10,8 @@ use Illuminate\Support\Str;
 
 abstract class RequestAbstract
 {
-    const SANDBOX_SERVER = 'https://apis-sandbox.fedex.com';
-    const PRODUCTION_SERVER = 'https://apis.fedex.com';
+    public const string SANDBOX_SERVER = 'https://apis-sandbox.fedex.com';
+    public const string PRODUCTION_SERVER = 'https://apis.fedex.com';
 
     protected array $config;
 

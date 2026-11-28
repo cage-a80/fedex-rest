@@ -2,6 +2,7 @@
 
 namespace CageA80\FedEx\Services\Auth;
 
+use CageA80\FedEx\Exceptions\FedExException;
 use CageA80\FedEx\RequestAbstract;
 use CageA80\FedEx\Support\AuthGrantType;
 use CageA80\FedEx\Support\Endpoint;
@@ -33,7 +34,11 @@ class AuthRequest extends RequestAbstract
                     ['Accept' => 'application/json']
                 );
 
-            return new AuthResponse($response['access_token'], $response['expires_in']);
+            if (empty($response['access_token']) || !is_string($response['access_token'])) {
+                throw new FedExException('FedEx returned an authentication response without an access token.');
+            }
+
+            return new AuthResponse($response['access_token'], $response['expires_in'] ?? null);
         });
     }
 }

@@ -8,7 +8,7 @@ class FedExException extends \Exception
 {
     protected ?array $context = [];
 
-    public function __construct($message = "", $code = 0, ?array $context = null, Throwable $previous = null)
+    public function __construct($message = "", $code = 0, ?array $context = null, ?Throwable $previous = null)
     {
         parent::__construct($message, $code, $previous);
 

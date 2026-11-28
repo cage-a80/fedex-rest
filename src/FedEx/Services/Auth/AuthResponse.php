@@ -8,7 +8,7 @@ class AuthResponse
 
     protected ?int $expiresIn;
 
-    public function __construct(string $token, int $expiresIn = null)
+    public function __construct(string $token, ?int $expiresIn = null)
     {
         $this->token = $token;
         $this->expiresIn = $expiresIn;

@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Cache;
 
 class AuthCacheProvider extends AuthProviderAbstract
 {
-    const CACHE_KEY = 'fedex.token';
+    public const string CACHE_KEY = 'fedex.token';
 
     public function getToken(): string
     {
@@ -21,9 +21,14 @@ class AuthCacheProvider extends AuthProviderAbstract
         $service = new AuthRequest($this->config);
         $response = $service->getToken($key, $secret);
 
-        Cache::add('fedex.token', $response->token(), $response->expiresIn() - 10);
+        $expiresIn = $response->expiresIn();
+        if ($expiresIn !== null && $expiresIn > 10) {
+            Cache::add(self::CACHE_KEY, $response->token(), $expiresIn - 10);
 
-        return Cache::get('fedex.token');
+            return Cache::get(self::CACHE_KEY) ?? $response->token();
+        }
+
+        return $response->token();
     }
 
     public function flush(): void

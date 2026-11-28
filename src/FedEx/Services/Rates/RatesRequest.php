@@ -2,6 +2,7 @@
 
 namespace CageA80\FedEx\Services\Rates;
 
+use CageA80\FedEx\Exceptions\FedExException;
 use CageA80\FedEx\RequestAbstract;
 use CageA80\FedEx\Shipment;
 use CageA80\FedEx\Support\Endpoint;
@@ -37,6 +38,10 @@ class RatesRequest extends RequestAbstract
                     'Accept' => '*/*',
                 ]
             );
+
+            if ($response === null) {
+                throw new FedExException('FedEx returned an invalid rates response.');
+            }
 
             return new RatesResponse($response, $this->config);
         });

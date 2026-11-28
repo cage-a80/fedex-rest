@@ -4,6 +4,6 @@ namespace CageA80\FedEx\Support;
 
 class WeightUnit
 {
-    const LB = 'LB';
-    const KG = 'KG';
+    public const string LB = 'LB';
+    public const string KG = 'KG';
 }
